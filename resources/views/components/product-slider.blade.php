@@ -163,8 +163,7 @@
     @endif
 
     <!-- Product Scroll Track -->
-    <div class="prod-track {{ $count <= 2 ? 'is-centered' : '' }}"
-         :class="!canScroll ? 'is-centered' : ''"
+    <div class="prod-track"
          x-ref="track"
          @scroll.passive="update()"
          @mousedown="onMouseDown($event)"

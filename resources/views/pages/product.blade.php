@@ -117,6 +117,12 @@
          variations: window.__pdpVariations || [],
          isVariable: {{ $isVariable ? 'true' : 'false' }},
          baseStock: {{ (int) $model->stock }},
+         init() {
+           if (this.isVariable && this.variations.length > 0 && this.selectedVar === null) {
+             const firstInStock = this.variations.findIndex(v => Number(v.stock || 0) > 0);
+             this.selectVariation(firstInStock >= 0 ? firstInStock : 0);
+           }
+         },
          selectVariation(i) {
            this.selectedVar = i;
            const v = this.variations[i];
@@ -224,27 +230,50 @@
 
       {{-- Variations for variable products --}}
       @if($isVariable && $variations->count())
-        <div style="margin:6px 0 10px;">
-          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink-soft);">Choose {{ $variations->first()->type ?? 'option' }}</div>
+        <div class="pdp-var-section">
+          <div class="pdp-var-head">
+            <span class="pdp-var-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              Choose {{ ucfirst($variations->first()->type ?? 'Option') }}
+            </span>
+            <template x-if="selectedVar !== null && variations[selectedVar]">
+              <span class="pdp-var-selected-pill" x-text="variations[selectedVar].label"></span>
+            </template>
+          </div>
           <div class="pdp-weights">
             @foreach($variations as $i => $var)
-              <div class="weight-opt" :class="selectedVar === {{ $i }} ? 'on' : ''" @click="selectVariation({{ $i }})" style="cursor:pointer;">
-                <span>{{ $var->label }}</span>
-                <small>৳{{ number_format($var->price) }}</small>
+              <button type="button"
+                      class="weight-opt {{ $var->stock <= 0 ? 'is-out' : '' }}"
+                      :class="selectedVar === {{ $i }} ? 'on' : ''"
+                      @click="selectVariation({{ $i }})">
+                <span class="var-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="var-title">{{ $var->label }}</span>
+                <span class="var-price">৳{{ number_format($var->price) }}</span>
                 @if($var->stock <= 0)
-                  <span style="color:#dc2626;font-size:10px;font-weight:700;display:block;">(Out of stock)</span>
+                  <span class="var-soldout">Sold Out</span>
                 @endif
-              </div>
+              </button>
             @endforeach
           </div>
         </div>
       @elseif($mainWeight)
-        <div style="margin:6px 0 10px;">
-          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink-soft);">Size</div>
+        <div class="pdp-var-section">
+          <div class="pdp-var-head">
+            <span class="pdp-var-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              Pack Size
+            </span>
+            <span class="pdp-var-selected-pill">{{ $mainWeight }}</span>
+          </div>
           <div class="pdp-weights">
             <div class="weight-opt on">
-              <span>{{ $mainWeight }}</span>
-              <small>৳{{ number_format($mainPrice) }}</small>
+              <span class="var-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="var-title">{{ $mainWeight }}</span>
+              <span class="var-price">৳{{ number_format($mainPrice) }}</span>
             </div>
           </div>
         </div>

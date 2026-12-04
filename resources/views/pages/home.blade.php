@@ -380,7 +380,7 @@
       <button type="button" class="fcat-arrow fcat-arrow-l" @click="scrollBy(-1); resetAuto()" x-show="canLeft" x-transition.opacity aria-label="Scroll left">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
-      <div class="fcat-track" :class="!(canLeft || canRight) ? 'is-centered' : ''" x-ref="track" @scroll.passive="$dispatch('scroll')">
+      <div class="fcat-track" x-ref="track" @scroll.passive="$dispatch('scroll')">
         @foreach($categories as $c)
           <x-category-tile :category="$c" />
         @endforeach
