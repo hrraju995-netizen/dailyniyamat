@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html
+    - /bin/rm -rf $DEPLOYPATH/build
+    - /bin/cp -R public/build $DEPLOYPATH/
+    - /bin/cp deploy/web-deploy.php $DEPLOYPATH/deploy.php
+    - /opt/cpanel/ea-php82/root/usr/bin/php artisan optimize:clear || php artisan optimize:clear || true
