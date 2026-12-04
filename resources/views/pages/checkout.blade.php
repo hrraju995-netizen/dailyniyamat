@@ -42,7 +42,7 @@
 }">
 
     {{-- Page head --}}
-    <div class="page-head">
+    <div class="page-head page-head-compact">
         <div class="wrap">
             <div class="crumbs">
                 <a href="{{ route('home') }}">Home</a>
@@ -62,7 +62,7 @@
     <div class="wrap">
 
         {{-- Steps bar --}}
-        <div class="co-steps" style="padding-top:28px">
+        <div class="co-steps">
             <div class="co-step on">
                 <span class="n">1</span> Delivery
             </div>
@@ -288,7 +288,7 @@
 
                         {{-- Line items --}}
                         <template x-for="it in $store.shop.items" :key="it.id">
-                            <div class="cart-line" style="padding:14px 0">
+                            <div class="cart-line" style="padding:10px 0">
                                 <div class="cart-line-art"
                                      :style="`--ph-bg:${window.softBg(window.catTint(it.cat))};width:56px;height:56px`">
                                     <template x-if="it.image">

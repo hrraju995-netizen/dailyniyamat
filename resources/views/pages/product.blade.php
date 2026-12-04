@@ -89,7 +89,7 @@
 </script>
 
 {{-- Breadcrumb --}}
-<div class="page-head">
+<div class="page-head pdp-head">
   <div class="wrap">
     <div class="crumbs">
       <a href="{{ route('home') }}">Home</a>
@@ -170,7 +170,7 @@
 
     {{-- Info column --}}
     <div class="pdp-info">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
         <a href="{{ route('category', $product['cat']) }}" class="pdp-cat-pill">{{ $catName }}</a>
         @if($pct > 0)<span class="badge badge-save">Save {{ $pct }}%</span>@endif
         @if(($product['badge'] ?? null) === 'new')<span class="badge badge-new">New</span>@endif
@@ -224,8 +224,8 @@
 
       {{-- Variations for variable products --}}
       @if($isVariable && $variations->count())
-        <div style="margin:16px 0;">
-          <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink-soft);">Choose {{ $variations->first()->type ?? 'option' }}</div>
+        <div style="margin:6px 0 10px;">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink-soft);">Choose {{ $variations->first()->type ?? 'option' }}</div>
           <div class="pdp-weights">
             @foreach($variations as $i => $var)
               <div class="weight-opt" :class="selectedVar === {{ $i }} ? 'on' : ''" @click="selectVariation({{ $i }})" style="cursor:pointer;">
@@ -239,8 +239,8 @@
           </div>
         </div>
       @elseif($mainWeight)
-        <div>
-          <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink-soft);">Size</div>
+        <div style="margin:6px 0 10px;">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink-soft);">Size</div>
           <div class="pdp-weights">
             <div class="weight-opt on">
               <span>{{ $mainWeight }}</span>
@@ -307,10 +307,10 @@
 
 {{-- Full Description --}}
 @if($model->description)
-<div class="wrap" style="margin-top:32px;">
+<div class="wrap" style="margin-top:12px;">
   <div class="pdp-card">
-    <h2 style="font-size:19px;margin:0 0 12px;color:var(--ink);">Description</h2>
-    <div style="color:var(--ink-soft);line-height:1.7;font-size:14.5px;word-break:break-word;" class="prose">
+    <h2 style="font-size:17px;margin:0 0 8px;color:var(--ink);">Description</h2>
+    <div style="color:var(--ink-soft);line-height:1.6;font-size:14px;word-break:break-word;" class="prose">
       {!! $model->description !!}
     </div>
   </div>
@@ -319,15 +319,15 @@
 
 {{-- Specifications --}}
 @if($model->specifications->count())
-<div class="wrap" style="margin-top:20px;">
+<div class="wrap" style="margin-top:12px;">
   <div class="pdp-card">
-    <h2 style="font-size:19px;margin:0 0 14px;color:var(--ink);">Specifications</h2>
+    <h2 style="font-size:17px;margin:0 0 8px;color:var(--ink);">Specifications</h2>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;">
       <table style="width:100%;border-collapse:collapse;min-width:260px;">
         @foreach($model->specifications as $spec)
           <tr style="border-bottom:1px solid #f0f0f0;">
-            <td style="padding:10px 12px;font-weight:600;color:var(--ink);width:35%;font-size:13.5px;white-space:nowrap;">{{ $spec->label }}</td>
-            <td style="padding:10px 12px;color:var(--ink-soft);font-size:13.5px;word-break:break-word;">{{ $spec->value }}</td>
+            <td style="padding:8px 10px;font-weight:600;color:var(--ink);width:35%;font-size:13.5px;white-space:nowrap;">{{ $spec->label }}</td>
+            <td style="padding:8px 10px;color:var(--ink-soft);font-size:13.5px;word-break:break-word;">{{ $spec->value }}</td>
           </tr>
         @endforeach
       </table>
@@ -338,17 +338,17 @@
 
 {{-- FAQs --}}
 @if($model->faqs->count())
-<div class="wrap" style="margin-top:20px;">
+<div class="wrap" style="margin-top:12px;">
   <div class="pdp-card">
-    <h2 style="font-size:19px;margin:0 0 14px;color:var(--ink);">Frequently Asked Questions</h2>
+    <h2 style="font-size:17px;margin:0 0 8px;color:var(--ink);">Frequently Asked Questions</h2>
     <div x-data="{ open: null }">
       @foreach($model->faqs as $i => $faq)
         <div style="border-bottom:1px solid #f0f0f0;">
-          <button @click="open = open === {{ $i }} ? null : {{ $i }}" style="width:100%;text-align:left;padding:12px 0;font-size:14.5px;font-weight:600;color:var(--ink);background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+          <button @click="open = open === {{ $i }} ? null : {{ $i }}" style="width:100%;text-align:left;padding:10px 0;font-size:14px;font-weight:600;color:var(--ink);background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
             <span style="flex:1;word-break:break-word;padding-right:8px;">{{ $faq->question }}</span>
             <svg :style="open === {{ $i }} ? 'transform:rotate(180deg)' : ''" width="18" height="18" style="min-width:18px;min-height:18px;max-width:18px;max-height:18px;transition:transform .2s;flex-shrink:0;margin-left:8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </button>
-          <div x-show="open === {{ $i }}" x-transition.duration.200ms style="padding:0 0 14px;color:var(--ink-soft);font-size:13.5px;line-height:1.6;overflow:hidden;word-break:break-word;">
+          <div x-show="open === {{ $i }}" x-transition.duration.200ms style="padding:0 0 10px;color:var(--ink-soft);font-size:13.5px;line-height:1.55;overflow:hidden;word-break:break-word;">
             {{ $faq->answer }}
           </div>
         </div>
@@ -360,9 +360,9 @@
 
 {{-- Video --}}
 @if($model->video_url)
-<div class="wrap" style="margin-top:20px;">
+<div class="wrap" style="margin-top:12px;">
   <div class="pdp-card">
-    <h2 style="font-size:19px;margin:0 0 14px;color:var(--ink);">Product Video</h2>
+    <h2 style="font-size:17px;margin:0 0 8px;color:var(--ink);">Product Video</h2>
     @php
       preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/', $model->video_url, $m);
       $ytId = $m[1] ?? null;
@@ -380,8 +380,8 @@
 
 {{-- Related Products --}}
 @if(count($related) > 0)
-<div class="wrap" style="margin-top:40px;">
-  <div class="rail">
+<div class="wrap" style="margin-top:14px;">
+  <div class="rail" style="padding-top:6px;">
     <x-rail-head title="You may also like" :viewAll="route('category', $product['cat'])" />
     <div class="grid-5">
       @foreach($related as $rp)
