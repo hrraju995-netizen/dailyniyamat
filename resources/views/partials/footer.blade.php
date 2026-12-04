@@ -25,7 +25,7 @@
                     <span class="brand-name">{{ $__ftrName }}<b>.</b></span>
                     @endif
                     @if(!$__ftrLogo && !$__ftrName)
-                    <span class="brand-name">{{ $__ftrName ?: 'Masala Valley' }}<b>.</b></span>
+                    <span class="brand-name">{{ $__ftrName ?: 'Daily Niyamat' }}<b>.</b></span>
                     @endif
                 </a>
 
@@ -197,7 +197,7 @@
 
         {{-- ── Bottom strip ── --}}
         <div class="ftr-bottom">
-            <span>{{ \App\Models\Setting::get('footer_text', '© ' . date('Y') . ' ' . ($__ftrName ?: 'Masala Valley') . '. Pure, organic & halal — delivered with care.') }}</span>
+            <span>{{ \App\Models\Setting::get('footer_text', '© ' . date('Y') . ' ' . ($__ftrName ?: 'Daily Niyamat') . '. Pure, organic & halal — delivered with care.') }}</span>
 
             @if(\App\Models\Setting::get('footer_show_payment_methods', true))
             <div class="pay-row" aria-label="Accepted payment methods">

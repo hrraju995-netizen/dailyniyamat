@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', ($category['name'] ?? 'Shop').' — Shuvo')
+@section('title', ($category['name'] ?? 'Shop'))
 
 @php
   $pageTitle = $category['name'] ?? 'All Products';

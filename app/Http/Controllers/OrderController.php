@@ -309,11 +309,11 @@ class OrderController extends Controller
     }
 
     /**
-     * GET /order/{number}/invoice — download PDF
+     * GET /order/{number}/invoice — studio print & auto-PDF view (full Bangla Unicode support)
      */
     public function invoice(string $number): \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
     {
-        $order = Order::with('items')->where('number', $number)->firstOrFail();
+        $order = Order::with(['items.product', 'items.combo'])->where('number', $number)->firstOrFail();
 
         // Authorization: same rules as confirmation.
         if (auth()->check() && $order->user_id !== null) {
@@ -323,14 +323,12 @@ class OrderController extends Controller
             }
         }
 
-        $pdf = Pdf::loadView('invoices.order', compact('order'));
-
-        return $pdf->download('invoice-' . $order->number . '.pdf');
+        return response()->view('invoices.order', compact('order'));
     }
 
     public function packingSlip(string $number): \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
     {
-        $order = Order::with('items')->where('number', $number)->firstOrFail();
+        $order = Order::with(['items.product', 'items.combo'])->where('number', $number)->firstOrFail();
 
         if (auth()->check() && $order->user_id !== null) {
             $user = auth()->user();
@@ -339,14 +337,12 @@ class OrderController extends Controller
             }
         }
 
-        $pdf = Pdf::loadView('invoices.packing-slip', compact('order'));
-
-        return $pdf->download('packing-slip-' . $order->number . '.pdf');
+        return response()->view('invoices.packing-slip', compact('order'));
     }
 
     public function shippingLabel(string $number): \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
     {
-        $order = Order::with('items')->where('number', $number)->firstOrFail();
+        $order = Order::with(['items.product', 'items.combo'])->where('number', $number)->firstOrFail();
 
         if (auth()->check() && $order->user_id !== null) {
             $user = auth()->user();
@@ -355,9 +351,6 @@ class OrderController extends Controller
             }
         }
 
-        $pdf = Pdf::loadView('invoices.shipping-label', compact('order'))
-            ->setPaper([0, 0, 288, 432]); // 4x6 inches
-
-        return $pdf->download('label-' . $order->number . '.pdf');
+        return response()->view('invoices.shipping-label', compact('order'));
     }
 }

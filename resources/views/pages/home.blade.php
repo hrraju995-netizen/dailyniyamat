@@ -292,6 +292,52 @@
 @endif
 
 {{-- ============================================================
+     1B. QUICK TRUST & VALUE HIGHLIGHTS STRIP
+     ============================================================ --}}
+<div class="dn-trust-bar">
+  <div class="wrap">
+    <div class="dn-trust-grid">
+      <div class="dn-trust-cell">
+        <span class="dn-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <div>
+          <b>100% Pure &amp; Fresh</b>
+          <span>Handpicked authentic quality</span>
+        </div>
+      </div>
+      <div class="dn-trust-cell">
+        <span class="dn-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </span>
+        <div>
+          <b>Fast Home Delivery</b>
+          <span>Free over ৳{{ number_format((int) \App\Models\Setting::get('free_shipping_min', 1500)) }}</span>
+        </div>
+      </div>
+      <div class="dn-trust-cell">
+        <span class="dn-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </span>
+        <div>
+          <b>Cash on Delivery</b>
+          <span>Check &amp; pay at your doorstep</span>
+        </div>
+      </div>
+      <div class="dn-trust-cell">
+        <span class="dn-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </span>
+        <div>
+          <b>Easy 7-Day Replacement</b>
+          <span>100% satisfaction guarantee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- ============================================================
      2. FEATURED CATEGORIES (slider)
      ============================================================ --}}
 @if(($showFeaturedCats ?? true) && !empty($categories))

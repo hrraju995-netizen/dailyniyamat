@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Exclusive Combo Offers & Bundles — Shuvo')
+@section('title', 'Exclusive Combo Offers & Bundles')
 
 @section('content')
 <div class="combos-page" style="padding-bottom: 50px;">

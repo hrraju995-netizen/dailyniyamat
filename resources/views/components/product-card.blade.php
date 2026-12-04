@@ -40,6 +40,10 @@
     </a>
   </div>
   <div class="pcard-body">
+    <div class="pcard-submeta">
+      <span style="text-transform:uppercase;letter-spacing:.06em;">{{ str_replace('-', ' ', $p['cat'] ?? 'Organic') }}</span>
+      @if(!empty($p['weight']))<span class="pcard-wt">{{ $p['weight'] }}</span>@endif
+    </div>
     <a href="{{ route('product', $p['id']) }}"><h3 class="pcard-title">{{ $p['name'] }}</h3></a>
     <div class="price-row">
       <span class="price"><span class="tk">৳</span>{{ number_format($p['price']) }}</span>

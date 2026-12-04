@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
-        $__siteName    = \App\Models\Setting::get('site_name', 'Masala Valley');
+        $__siteName    = \App\Models\Setting::get('site_name', 'Daily Niyamat');
         $__siteTagline = \App\Models\Setting::get('site_tagline');
         $__tabTitle    = \App\Models\Setting::get('tab_title')
             ?: (\App\Models\Setting::get('meta_title')
@@ -15,7 +15,7 @@
         $__pageTitle = trim($__env->yieldContent('title'));
         if (!empty($__pageTitle)) {
             // Trim any trailing dash or spaces if user didn't provide tagline
-            $__cleanTitle = rtrim(str_replace([' — Shuvo', ' - Shuvo', ' — Ghorer Bazar', ' - Ghorer Bazar'], ' — ' . $__siteName, $__pageTitle), " —-");
+            $__cleanTitle = rtrim(str_replace([' — Shuvo', ' - Shuvo', ' — Masala Valley', ' - Masala Valley', ' — Ghorer Bazar', ' - Ghorer Bazar'], ' — ' . $__siteName, $__pageTitle), " —-");
             echo e($__cleanTitle);
         } else {
             echo e(rtrim($__tabTitle, " —-"));
@@ -34,10 +34,10 @@
     @php
         $__siteLogo    = \App\Models\Setting::get('site_logo');
         $__siteFavicon = \App\Models\Setting::get('site_favicon');
-        $__siteName    = \App\Models\Setting::get('site_name', 'Shuvo');
+        $__siteName    = \App\Models\Setting::get('site_name', 'Daily Niyamat');
         $__siteTagline = \App\Models\Setting::get('site_tagline', 'Pure · Organic · Halal');
-        $__fontHeading = \App\Models\Setting::get('theme_font_heading', 'Bricolage Grotesque');
-        $__fontBody    = \App\Models\Setting::get('theme_font_body', 'Hanken Grotesk');
+        $__fontHeading = \App\Models\Setting::get('theme_font_heading', 'Plus Jakarta Sans');
+        $__fontBody    = \App\Models\Setting::get('theme_font_body', 'Plus Jakarta Sans');
         $t = fn($k, $d = null) => \App\Models\Setting::get($k, $d);
         $__primaryColor      = $t('theme_primary_color');
         $__secondaryColor    = $t('theme_secondary_color');
@@ -93,9 +93,11 @@
         $__mobnavText        = $t('theme_mobnav_text');
         $__mobnavActive      = $t('theme_mobnav_active');
 
-        $__fontFamilies = collect([$__fontHeading, $__fontBody])->unique()->map(function($f) {
+        $__fontFamilies = collect([$__fontHeading, $__fontBody, 'Hind Siliguri'])->unique()->map(function($f) {
             $slug = str_replace(' ', '+', $f);
-            return "family={$slug}:wght@400;500;600;700;800";
+            return $f === 'Hind Siliguri'
+                ? "family={$slug}:wght@400;500;600;700"
+                : "family={$slug}:wght@400;500;600;700;800";
         })->implode('&');
     @endphp
     @if($__siteFavicon)
@@ -122,8 +124,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
-            --font-display: "{{ $__fontHeading }}", system-ui, sans-serif;
-            --font-body: "{{ $__fontBody }}", system-ui, sans-serif;
+            --font-display: "{{ $__fontHeading }}", "Hind Siliguri", system-ui, sans-serif;
+            --font-body: "{{ $__fontBody }}", "Hind Siliguri", system-ui, sans-serif;
             @if($__primaryColor)
             --green: {{ $__primaryColor }};
             --green-soft: {{ $__primaryColor }}1a;

@@ -109,6 +109,7 @@ echo "Configuring public_html..."
 mkdir -p "$PUBLIC_HTML"
 
 # Copy build assets & static files
+rm -rf "$PUBLIC_HTML/build"
 cp -r public/build "$PUBLIC_HTML/" 2>/dev/null || true
 cp -r public/css "$PUBLIC_HTML/" 2>/dev/null || true
 cp -r public/js "$PUBLIC_HTML/" 2>/dev/null || true

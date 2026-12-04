@@ -55,7 +55,7 @@
             $__menuItems = collect([
                 (object) ['label' => 'Home', 'url' => route('home'), 'target' => '_self', 'children' => collect(), 'resolvedUrl' => route('home')],
                 (object) ['label' => 'All Products', 'url' => route('shop'), 'target' => '_self', 'children' => collect(), 'resolvedUrl' => route('shop')],
-                (object) ['label' => 'Combo Offers', 'url' => route('combos'), 'target' => '_self', 'children' => collect(), 'resolvedUrl' => route('combos')],
+                (object) ['label' => 'Combo Offers', 'url' => route('combos.index'), 'target' => '_self', 'children' => collect(), 'resolvedUrl' => route('combos.index')],
                 (object) ['label' => 'Track Order', 'url' => route('track'), 'target' => '_self', 'children' => collect(), 'resolvedUrl' => route('track')],
                 (object) ['label' => 'About Us', 'url' => route('about'), 'target' => '_self', 'children' => collect(), 'resolvedUrl' => route('about')],
                 (object) ['label' => 'Contact Us', 'url' => route('contact'), 'target' => '_self', 'children' => collect(), 'resolvedUrl' => route('contact')],
@@ -94,7 +94,7 @@
                 <img src="{{ $__hdrLogo }}" alt="{{ $__hdrName ?: 'Logo' }}" class="mh-brand-img" onerror="this.style.display='none'">
                 @endif
                 <span class="mh-brand-info">
-                    <span class="mh-brand-title">{{ $__hdrName ?: 'Shuvo' }}<b class="mh-brand-dot">.</b></span>
+                    <span class="mh-brand-title">{{ $__hdrName ?: 'Daily Niyamat' }}<b class="mh-brand-dot">.</b></span>
                     @if($__hdrTagline)<span class="mh-brand-sub">{{ $__hdrTagline }}</span>@endif
                 </span>
             </a>
@@ -167,7 +167,7 @@
                         <path d="M5 21c2-5 5-8 9-10"/>
                     </svg>
                 </span>
-                <span><span class="brand-name">{{ $__hdrName ?: 'Masala Valley' }}<b>.</b></span></span>
+                <span><span class="brand-name">{{ $__hdrName ?: 'Daily Niyamat' }}<b>.</b></span></span>
                 @endif
             </a>
 
@@ -178,7 +178,10 @@
                     <path d="M21 21l-4.3-4.3"/>
                 </svg>
                 <label for="site-search" class="sr-only">Search products</label>
-                <input type="search" id="site-search" name="q" placeholder="{{ \App\Models\Setting::get('search_placeholder', 'Search honey, dates, ghee, spices…') }}" value="{{ request('q') }}" autocomplete="off">
+                <input type="search" id="site-search" name="q" placeholder="{{ \App\Models\Setting::get('search_placeholder', 'Search honey, fish, dates, ghee, spices…') }}" value="{{ request('q') }}" autocomplete="off">
+                <button type="submit" class="search-submit-btn" aria-label="Search">
+                    Search
+                </button>
             </form>
 
             {{-- Header actions --}}

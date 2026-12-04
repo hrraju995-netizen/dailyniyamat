@@ -1,5 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Privacy Policy — Shuvo')
+@php
+    $__siteName = \App\Models\Setting::get('site_name', 'Daily Niyamat');
+    $__cEmail   = \App\Models\Setting::get('contact_email', 'admin@dailyniyamat.com');
+    $__cPhone   = \App\Models\Setting::get('contact_phone', '');
+    $__cAddr    = \App\Models\Setting::get('contact_address', 'Dhaka, Bangladesh');
+@endphp
+@section('title', 'Privacy Policy — ' . $__siteName)
 
 @section('content')
 
@@ -19,10 +25,10 @@
 {{-- CONTENT --}}
 <div class="section">
   <div class="wrap">
-    <div style="max-width:760px; margin:0 auto; font-size:15.5px; line-height:1.75; color:var(--ink-soft);">
+    <div class="pdp-card" style="max-width:820px; margin:0 auto; font-size:15.5px; line-height:1.75; color:var(--ink-soft);">
 
       <p style="margin-bottom:28px;">
-        Shuvo ("we", "our" or "the Company") operates the website shuvo.com and the Shuvo mobile application.
+        {{ $__siteName }} ("we", "our" or "the Company") operates this website and related e-commerce services.
         This Privacy Policy explains how we collect, use, disclose and protect your personal information when you
         visit our platform or place an order with us. By using our services you agree to the practices described
         in this policy. If you do not agree, please discontinue using our platform.
@@ -83,7 +89,7 @@
       <p>
         No transmission over the internet is completely secure. While we take every reasonable precaution,
         we cannot guarantee absolute security. If you believe your account has been compromised, please
-        contact us immediately at <a href="mailto:hello@shuvo.com" style="color:var(--green);">hello@shuvo.com</a>.
+        contact us immediately at <a href="mailto:{{ $__cEmail }}" style="color:var(--green);">{{ $__cEmail }}</a>.
       </p>
 
       <h3 style="font-size:19px; color:var(--ink); margin:36px 0 12px; letter-spacing:-.01em;">
@@ -109,20 +115,20 @@
         <li><strong>Withdraw consent</strong> to marketing communications at any time.</li>
         <li><strong>Data portability:</strong> request a copy of your data in a structured, machine-readable format.</li>
       </ul>
-      <p>To exercise any of these rights, email us at <a href="mailto:hello@shuvo.com" style="color:var(--green);">hello@shuvo.com</a> with your request. We will respond within 14 business days.</p>
+      <p>To exercise any of these rights, email us at <a href="mailto:{{ $__cEmail }}" style="color:var(--green);">{{ $__cEmail }}</a> with your request. We will respond within 14 business days.</p>
 
       <h3 style="font-size:19px; color:var(--ink); margin:36px 0 12px; letter-spacing:-.01em;">
         7. Contact
       </h3>
       <p style="margin-bottom:14px;">
         If you have any questions, concerns or complaints about this Privacy Policy or how we handle your data,
-        please contact our Data Protection Officer:
+        please contact us:
       </p>
-      <address style="not-italic:none; font-style:normal; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px; margin-bottom:14px; line-height:1.8;">
-        <strong>Shuvo Organic Grocery</strong><br>
-        House 14, Road 5, Block B, Rampura, Dhaka 1219, Bangladesh<br>
-        Email: <a href="mailto:hello@shuvo.com" style="color:var(--green);">hello@shuvo.com</a><br>
-        Phone: 09642-XXXXXX
+      <address style="font-style:normal; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px; margin-bottom:14px; line-height:1.8;">
+        <strong>{{ $__siteName }}</strong><br>
+        {{ $__cAddr }}<br>
+        Email: <a href="mailto:{{ $__cEmail }}" style="color:var(--green);">{{ $__cEmail }}</a>@if($__cPhone)<br>
+        Phone: {{ $__cPhone }}@endif
       </address>
       <p>We aim to resolve all privacy-related enquiries promptly and fairly.</p>
 

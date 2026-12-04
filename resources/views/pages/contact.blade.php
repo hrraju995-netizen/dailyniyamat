@@ -1,13 +1,13 @@
 @extends('layouts.app')
 @php
-    $__siteName  = \App\Models\Setting::get('site_name', 'Masala Valley');
+    $__siteName  = \App\Models\Setting::get('site_name', 'Daily Niyamat');
     $cTitle      = \App\Models\Setting::get('contact_page_title', 'Get in Touch');
     $cSubtitle   = \App\Models\Setting::get('contact_page_subtitle', "Questions about an order, a product, or just want to say hello? We'd love to hear from you.");
     $cFormTitle  = \App\Models\Setting::get('contact_page_form_title', 'Send us a message');
     $cAddress    = \App\Models\Setting::get('contact_address', 'House 14, Road 5, Block B, Rampura, Dhaka 1219, Bangladesh');
     $cPhone      = \App\Models\Setting::get('contact_phone', '09642-XXXXXX');
     $cPhoneTiming= \App\Models\Setting::get('contact_phone_timing', 'Sat–Thu 9 am – 9 pm');
-    $cEmail      = \App\Models\Setting::get('contact_email', 'hello@masalavalley.com');
+    $cEmail      = \App\Models\Setting::get('contact_email', 'admin@dailyniyamat.com');
     $cEmailTiming= \App\Models\Setting::get('contact_email_timing', 'We reply within 6 hours');
     $cHours1     = \App\Models\Setting::get('contact_hours_1', 'Sat – Thu: 9:00 am – 9:00 pm');
     $cHours2     = \App\Models\Setting::get('contact_hours_2', 'Friday: 2:00 pm – 8:00 pm');

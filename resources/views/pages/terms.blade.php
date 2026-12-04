@@ -1,5 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Terms & Conditions — Shuvo')
+@php
+    $__siteName = \App\Models\Setting::get('site_name', 'Daily Niyamat');
+    $__cEmail   = \App\Models\Setting::get('contact_email', 'admin@dailyniyamat.com');
+    $__cPhone   = \App\Models\Setting::get('contact_phone', '');
+    $__cAddr    = \App\Models\Setting::get('contact_address', 'Dhaka, Bangladesh');
+@endphp
+@section('title', 'Terms & Conditions — ' . $__siteName)
 
 @section('content')
 
@@ -19,12 +25,12 @@
 {{-- CONTENT --}}
 <div class="section">
   <div class="wrap">
-    <div style="max-width:760px; margin:0 auto; font-size:15.5px; line-height:1.75; color:var(--ink-soft);">
+    <div class="pdp-card" style="max-width:820px; margin:0 auto; font-size:15.5px; line-height:1.75; color:var(--ink-soft);">
 
       <p style="margin-bottom:28px;">
-        These Terms and Conditions ("Terms") govern your use of the Shuvo website (shuvo.com) and all related
-        services operated by Shuvo Organic Grocery ("Shuvo", "we", "us" or "our"), a business registered in
-        Dhaka, Bangladesh. By placing an order or using our platform, you confirm that you have read,
+        These Terms and Conditions ("Terms") govern your use of the {{ $__siteName }} website and all related
+        services operated by {{ $__siteName }} ("we", "us" or "our"), a business operating in
+        Bangladesh. By placing an order or using our platform, you confirm that you have read,
         understood and agree to be bound by these Terms.
       </p>
 
@@ -32,7 +38,7 @@
         1. Acceptance of Terms
       </h3>
       <p>
-        By accessing or using shuvo.com, creating an account or placing an order, you accept these Terms in full.
+        By accessing or using our website, creating an account or placing an order, you accept these Terms in full.
         If you do not agree with any part of these Terms, you must not use our platform. We reserve the right
         to update these Terms at any time. Continued use of the platform after changes constitutes your
         acceptance of the revised Terms.
@@ -42,7 +48,7 @@
         2. Orders &amp; Pricing
       </h3>
       <p style="margin-bottom:14px;">
-        All orders placed on shuvo.com are subject to product availability and our confirmation. Placing an order
+        All orders placed on our website are subject to product availability and our confirmation. Placing an order
         constitutes an offer to purchase — a binding contract is formed only when we send your order confirmation
         via SMS or email.
       </p>
@@ -102,7 +108,7 @@
         <li>Refunds are processed to the original payment method within 5–7 business days of claim approval.</li>
         <li>For COD orders, refunds are issued via bKash or bank transfer. We will confirm your preferred method.</li>
       </ul>
-      <p>To raise a return or refund claim, contact us at <a href="mailto:hello@shuvo.com" style="color:var(--green);">hello@shuvo.com</a> or call 09642-XXXXXX.</p>
+      <p>To raise a return or refund claim, contact us at <a href="mailto:{{ $__cEmail }}" style="color:var(--green);">{{ $__cEmail }}</a>@if($__cPhone) or call {{ $__cPhone }}@endif.</p>
 
       <h3 style="font-size:19px; color:var(--ink); margin:36px 0 12px; letter-spacing:-.01em;">
         6. Pre-Orders
@@ -125,7 +131,7 @@
         To the fullest extent permitted by Bangladesh law:
       </p>
       <ul style="padding-left:20px; margin-bottom:14px; display:flex; flex-direction:column; gap:8px;">
-        <li>Shuvo is not liable for any indirect, incidental or consequential damages arising from the use of our platform or products.</li>
+        <li>{{ $__siteName }} is not liable for any indirect, incidental or consequential damages arising from the use of our platform or products.</li>
         <li>Our total liability for any claim shall not exceed the value of the specific order giving rise to that claim.</li>
         <li>We do not warrant that our website will be uninterrupted or error-free at all times.</li>
         <li>Product descriptions, weights and nutritional information are as accurate as possible but may vary slightly due to the natural characteristics of organic produce.</li>
@@ -147,12 +153,11 @@
       <p style="margin-bottom:14px;">
         If you have any questions about these Terms, please contact us:
       </p>
-      <address style="not-italic:none; font-style:normal; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px; margin-bottom:14px; line-height:1.8;">
-        <strong>Shuvo Organic Grocery</strong><br>
-        House 14, Road 5, Block B, Rampura, Dhaka 1219, Bangladesh<br>
-        Email: <a href="mailto:hello@shuvo.com" style="color:var(--green);">hello@shuvo.com</a><br>
-        Phone: 09642-XXXXXX<br>
-        Business hours: Sat–Thu 9:00 am – 9:00 pm
+      <address style="font-style:normal; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px; margin-bottom:14px; line-height:1.8;">
+        <strong>{{ $__siteName }}</strong><br>
+        {{ $__cAddr }}<br>
+        Email: <a href="mailto:{{ $__cEmail }}" style="color:var(--green);">{{ $__cEmail }}</a>@if($__cPhone)<br>
+        Phone: {{ $__cPhone }}@endif
       </address>
 
     </div>

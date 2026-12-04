@@ -1,5 +1,6 @@
 @extends('layouts.app')
-@section('title', 'About — Shuvo')
+@php $__siteName = \App\Models\Setting::get('site_name', 'Daily Niyamat'); @endphp
+@section('title', 'About — ' . $__siteName)
 
 @section('content')
 
@@ -20,31 +21,21 @@
 <div class="section">
   <div class="wrap">
 
-    <div style="max-width:760px; margin-bottom:52px;">
-      <span class="eyebrow" style="margin-bottom:20px; display:inline-flex;">From Farm to Your Table</span>
-      <h2 style="font-size:clamp(28px,3.4vw,42px); margin:16px 0 24px; letter-spacing:-.02em;">
-        We started with one jar of raw honey<br>
-        <em style="font-style:normal; color:var(--honey);">and a promise to never compromise.</em>
+    <div class="pdp-card" style="margin-bottom:36px;">
+      <span class="eyebrow" style="margin-bottom:20px; display:inline-flex;">From Farm &amp; River to Your Table</span>
+      <h2 style="font-size:clamp(26px,3.2vw,38px); margin:12px 0 20px; letter-spacing:-.02em; max-width:720px;">
+        We started with a simple promise:<br>
+        <em style="font-style:normal; color:var(--honey);">100% pure, fresh &amp; never compromised.</em>
       </h2>
-      <p style="font-size:16.5px; line-height:1.75; color:var(--ink-soft); margin-bottom:18px;">
-        Shuvo was born in a Dhaka kitchen in 2018 when our founder Rafiq Ahmed couldn't find honey that was
-        actually raw — every supermarket jar had been heated, diluted or adulterated. He reached out directly
-        to a beekeeper in Sundarbans, brought back a small batch, and shared it with neighbours. Within a week
-        the phones wouldn't stop ringing. That single jar became Shuvo — meaning "auspicious" in Bangla — and
-        a promise that every product we stock would meet the same standard: pure, traceable, and honestly priced.
+      <p style="font-size:16px; line-height:1.75; color:var(--ink-soft); margin-bottom:16px; max-width:780px;">
+        {{ $__siteName }} was founded with one goal — bringing genuinely pure, chemical-free, and fresh daily
+        essentials straight from trusted local sources to families across Bangladesh. Every product we offer is
+        carefully selected for authenticity, freshness, and honest pricing.
       </p>
-      <p style="font-size:16.5px; line-height:1.75; color:var(--ink-soft); margin-bottom:18px;">
-        Today we source directly from over 60 small farms and producers across Bangladesh, India and the Middle
-        East — bringing you Sundarban forest honey, Ajwa dates from Madinah, cultured cow ghee from Rajshahi,
-        cold-pressed mustard oil from Rajshahi's char lands, and heritage varieties of rice from Dinajpur. Every
-        batch is lab-tested for purity before it reaches your door. We don't sell anything we wouldn't eat
-        ourselves.
-      </p>
-      <p style="font-size:16.5px; line-height:1.75; color:var(--ink-soft);">
-        Our warehouse is in Rampura, Dhaka, and we deliver nationwide within 48–72 hours. For Dhaka city
-        customers, same-day delivery is available on most products. We maintain Halal certification across our
-        entire product line, and we publish third-party lab test reports for every SKU on our site. We believe
-        transparency is the most important ingredient in food.
+      <p style="font-size:16px; line-height:1.75; color:var(--ink-soft); margin:0; max-width:780px;">
+        From fresh river &amp; sea fish, Sundarban raw honey, premium dates, and Rajshahi cow ghee to cold-pressed
+        mustard oil and aromatic spices — we partner directly with farmers, fishermen, and artisan producers so
+        your family receives pure goodness right at your doorstep.
       </p>
     </div>
 

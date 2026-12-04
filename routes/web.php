@@ -35,6 +35,16 @@ Route::get('/setup-now', function () {
         \Illuminate\Support\Facades\Artisan::call('optimize:clear');
         $log[] = "<h3>4. Cache Clear:</h3><pre>" . e(\Illuminate\Support\Facades\Artisan::output()) . "</pre>";
 
+        $docRoot = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/\\');
+        if ($docRoot && is_dir($docRoot) && realpath($docRoot) !== realpath(public_path()) && is_dir(public_path('build'))) {
+            \Illuminate\Support\Facades\File::deleteDirectory($docRoot . '/build');
+            \Illuminate\Support\Facades\File::copyDirectory(public_path('build'), $docRoot . '/build');
+            if (file_exists(base_path('deploy/web-deploy.php'))) {
+                @copy(base_path('deploy/web-deploy.php'), $docRoot . '/deploy.php');
+            }
+            $log[] = "<h3>5. Build Assets Synced:</h3><pre>Copied public/build -> {$docRoot}/build</pre>";
+        }
+
         return response('<html><body style="font-family:sans-serif;padding:30px;background:#0f172a;color:#f8fafc;">'
             . '<h1 style="color:#22c55e;">🎉 Setup Completed Successfully!</h1>'
             . implode('', $log)

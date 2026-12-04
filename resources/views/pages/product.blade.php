@@ -1,6 +1,6 @@
 @php use Illuminate\Support\Js; @endphp
 @extends('layouts.app')
-@section('title', $product['name'].' — Shuvo')
+@section('title', $product['name'])
 
 @php
   $pct  = !empty($product['old_price'])
@@ -105,6 +105,7 @@
 
 {{-- PDP --}}
 <div class="wrap">
+  <div class="pdp-showcase">
   <div class="pdp"
        x-data="{
          qty: 1,
@@ -169,9 +170,8 @@
 
     {{-- Info column --}}
     <div class="pdp-info">
-      <span class="pcard-cat">{{ strtoupper($catName) }}</span>
-
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <a href="{{ route('category', $product['cat']) }}" class="pdp-cat-pill">{{ $catName }}</a>
         @if($pct > 0)<span class="badge badge-save">Save {{ $pct }}%</span>@endif
         @if(($product['badge'] ?? null) === 'new')<span class="badge badge-new">New</span>@endif
         @if(($product['badge'] ?? null) === 'best')<span class="badge badge-best">Best Seller</span>@endif
@@ -185,15 +185,16 @@
         <x-stars :rating="$product['rating']" />
         <b style="color:var(--ink)">{{ $product['rating'] }}</b>
         <span>· {{ $product['reviews'] }} reviews</span>
-        <span :style="!isOutOfStock ? 'color:var(--green);font-weight:600' : 'color:#dc2626;font-weight:600'">
-          · <span x-text="!isOutOfStock ? 'In stock' : 'Out of stock'">{{ $model->stock > 0 ? 'In stock' : 'Out of stock' }}</span>
+        <span :style="!isOutOfStock ? 'background:#dcfce7;color:#166534;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;' : 'background:#fee2e2;color:#991b1b;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;'">
+          ● <span x-text="!isOutOfStock ? 'In Stock' : 'Out of Stock'">{{ $model->stock > 0 ? 'In Stock' : 'Out of Stock' }}</span>
           <template x-if="isVariable && selectedVar !== null && currentStock > 0 && currentStock <= 10">
-            <span style="font-size:12px;font-weight:500;color:var(--muted)" x-text="' (' + currentStock + ' left)'"></span>
+            <span style="font-size:11.5px;font-weight:600;" x-text="' (' + currentStock + ' left)'"></span>
           </template>
         </span>
       </div>
 
       {{-- Price --}}
+      <div class="pdp-price-box">
       @if($isVariable && $variations->count())
         <div class="pdp-price">
           <template x-if="selectedVar !== null">
@@ -214,6 +215,7 @@
           <div class="pdp-save-line">You save ৳{{ number_format($save) }} ({{ $pct }}% off)</div>
         @endif
       @endif
+      </div>
 
       {{-- Blurb --}}
       @if($product['blurb'])
@@ -287,7 +289,7 @@
         </div>
         <div class="pdp-trust-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          <span><b>Free delivery</b><span>Over ৳1,500</span></span>
+          <span><b>Free delivery</b><span>Over ৳{{ number_format((int) \App\Models\Setting::get('free_shipping_min', 1500)) }}</span></span>
         </div>
         <div class="pdp-trust-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="12" cy="15" r="2"/></svg>
@@ -299,6 +301,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 </div>
 
